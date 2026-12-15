@@ -1,10 +1,10 @@
 # Analysis and figures of the simulations of §4.3 and §4.4 (and shared helpers for §4.1)
 #
 #   Rscript Input-EFSA/04_output_analysis.R [out_4.3] [out_4.4] [fig_dir]
-#   defaults: outputs/4.3_control_design outputs/4.4_stressor_effects EFSA_REPORT/figures
+#   defaults: Output-EFSA/report/4.2_control Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary
 # Reads the Pt.csv.gz / Grd.csv.gz written by run_4.3_control_design.R and
 # run_4.4_stressor_effects.R. The file can also be sourced for its functions
-# (output-SINGLE/analyze_outputs_*.R do so).
+# (Input-EFSA/03_single_species_*.R do so).
 #
 # Endpoints are computed from Pt_ (living plants per species), not from the shannon and
 # NPFT columns of Grd_, which count litter and seeds (R§5.2). Pt_ has no row for a species
@@ -211,9 +211,9 @@ effect_table <- function(eff, prov) {
 if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
   arg <- function(i, default) if (length(args) >= i) args[i] else default
-  out43 <- arg(1, "outputs/4.3_control_design")
-  out44 <- arg(2, "outputs/4.4_stressor_effects")
-  fig_dir <- arg(3, "EFSA_REPORT/figures")
+  out43 <- arg(1, "Output-EFSA/report/4.2_control")
+  out44 <- arg(2, "Output-EFSA/report/4.4_stressor_effects")
+  fig_dir <- arg(3, "Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary")
   dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
   # §4.3: one set of figures per biome and design

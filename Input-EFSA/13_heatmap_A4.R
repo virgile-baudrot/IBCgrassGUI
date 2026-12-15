@@ -2,16 +2,16 @@
 # for one A4 page (16 x 23 cm), the 5 replicates (same content as fig_4.2_*_heatmap_full)
 #
 #   Rscript Input-EFSA/13_heatmap_A4.R [in_dir] [fig_dir] [reps]
-#   defaults: outputs/control-2026-10-28/4.3_control_design/BOR_I1/full
-#             EFSA_REPORT/figures/4.3
+#   defaults: Output-EFSA/report/4.2_control/BOR_I1/full
+#             Output-EFSA/report/4.3_control_design/0_figures
 #             1,2,3,4,5
 
 source(file.path(Sys.getenv("IBC_ROOT", "."), "Input-EFSA", "04_output_analysis.R"))
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(i, default) if (length(args) >= i) args[i] else default
-in_dir <- arg(1, "outputs/control-2026-10-28/4.3_control_design/BOR_I1/full")
-fig_dir <- arg(2, "EFSA_REPORT/figures/4.3")
+in_dir <- arg(1, "Output-EFSA/report/4.2_control/BOR_I1/full")
+fig_dir <- arg(2, "Output-EFSA/report/4.3_control_design/0_figures")
 reps <- as.integer(strsplit(arg(3, "1,2,3,4,5"), ",")[[1]])
 week <- 20
 last_years <- 10

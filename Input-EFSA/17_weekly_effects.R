@@ -1,7 +1,7 @@
 # §4.4 Week-by-week effects around the herbicide application (exploration)
 #
 #   Rscript Input-EFSA/17_weekly_effects.R [in_root] [fig_dir]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures/4.4/weekly
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/weekly
 # The model writes the Pt_ file every week (30 weeks per year); scripts 04 and 09 keep only
 # week 20. The herbicide acts once per year, in week week_start (1): each effect factor of a
 # plant is used once and then reset to 0 (CTDPlant.cpp). This script reads every week of the
@@ -22,8 +22,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures/4.4/weekly"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/weekly"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 set.seed(2021)
 n_boot <- 200

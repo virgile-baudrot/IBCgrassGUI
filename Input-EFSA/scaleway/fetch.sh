@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy the outputs of a submission from Object Storage to outputs/<prefix>/ (keys from the scw config).
+# Copy the outputs of a submission from Object Storage to Output-EFSA/_fetch/<prefix>/ (keys from the scw config).
 #   bash Input-EFSA/scaleway/fetch.sh <prefix>
 set -euo pipefail
 prefix="${1:?prefix}"
@@ -8,4 +8,4 @@ export RCLONE_CONFIG_SCW_TYPE=s3 RCLONE_CONFIG_SCW_PROVIDER=Scaleway RCLONE_CONF
 RCLONE_CONFIG_SCW_ACCESS_KEY_ID="$(scw config get access-key)"
 RCLONE_CONFIG_SCW_SECRET_ACCESS_KEY="$(scw config get secret-key)"
 export RCLONE_CONFIG_SCW_ACCESS_KEY_ID RCLONE_CONFIG_SCW_SECRET_ACCESS_KEY
-rclone copy --progress "scw:${BUCKET:-ibcgrass-efsa-runs}/$prefix" "outputs/$prefix"
+rclone copy --progress "scw:${BUCKET:-ibcgrass-efsa-runs}/$prefix" "Output-EFSA/_fetch/$prefix"

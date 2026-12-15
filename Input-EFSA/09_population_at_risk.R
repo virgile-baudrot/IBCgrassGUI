@@ -1,7 +1,7 @@
 # §4.4 Effects on the x % Population at Risk (PaR), all biomes pooled
 #
 #   Rscript Input-EFSA/09_population_at_risk.R [in_root] [fig_dir]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary
 # Adapted from the Average Population at Risk of Baudrot et al. (2021, Ecotox. Environ.
 # Saf. 207:111215): the x % Population at Risk is the x % of the population that suffers
 # the most, and its effect is averaged over that part only. Here the population is the
@@ -28,8 +28,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary"
 week <- 20
 n_boot <- 1000
 set.seed(2021)

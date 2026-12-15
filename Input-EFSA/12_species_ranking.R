@@ -2,8 +2,8 @@
 # per variable: individuals, shoot mass, seedlings, seeds)
 #
 #   Rscript Input-EFSA/12_species_ranking.R [in_dir] [fig_dir] [top]
-#   defaults: outputs/control-2026-10-28/4.3_control_design/BOR_I1/full
-#             EFSA_REPORT/figures/4.3
+#   defaults: Output-EFSA/report/4.2_control/BOR_I1/full
+#             Output-EFSA/report/4.3_control_design/0_figures
 #             30
 # in_dir: one design of run_4.3_control_design.R (5 replicates, 173 x 173 cells, 50 years,
 #   no herbicide). Each variable is summed over all the weeks of the run, as in the July
@@ -14,8 +14,8 @@ source(file.path(Sys.getenv("IBC_ROOT", "."), "Input-EFSA", "04_output_analysis.
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(i, default) if (length(args) >= i) args[i] else default
-in_dir <- arg(1, "outputs/control-2026-10-28/4.3_control_design/BOR_I1/full")
-fig_dir <- arg(2, "EFSA_REPORT/figures/4.3")
+in_dir <- arg(1, "Output-EFSA/report/4.2_control/BOR_I1/full")
+fig_dir <- arg(2, "Output-EFSA/report/4.3_control_design/0_figures")
 top <- as.integer(arg(3, 30))
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 

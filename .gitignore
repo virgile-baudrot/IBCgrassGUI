@@ -7,3 +7,12 @@ R
 # model build products
 Model-files/*.o
 Model-files/IBCgrassGUI
+
+# Scaleway job logs and submission lists, downloads, new runs, analysis caches
+Output-EFSA/_logs/
+Output-EFSA/_fetch/
+Output-EFSA/new_runs/
+Output-EFSA/**/cache_*.rds
+# working documents of the report (local only) and the large animations of the grid tools
+EFSA_REPORT/
+Model-files/tools/examples/grid_log/

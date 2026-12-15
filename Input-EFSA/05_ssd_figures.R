@@ -2,7 +2,7 @@
 #
 #   Rscript Input-EFSA/05_ssd_figures.R [in_root] [fig_dir] [biome ...]
 #   with biomes: only the figures gathering the communities of these biomes
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures/4.4_ssd
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/ssd
 # Reads the community.csv written by run_4.4_stressor_effects.R (one per biome and MC).
 # One figure per community, all of them in one PDF, and one table of all values:
 #   left:  the 5 SSDs (lognormal, sdlog 1, 95th percentile = z) and the 20 species on each.
@@ -20,8 +20,8 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures/4.4_ssd"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/ssd"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 sdlog <- 1

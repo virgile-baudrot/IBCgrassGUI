@@ -1,7 +1,7 @@
 # Figures of the report §4.4 (A4 page width), from the tables written by 04, 06, 08 and 09
 #
 #   Rscript Input-EFSA/16_report_4.4_figures.R [in_root] [fig_dir]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures/4.4
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures
 # Run 04_output_analysis.R, 06_composition_shift.R (z05 and z09) and 09_population_at_risk.R
 # first. The time axis starts at year 15: before year 21 the treatments are identical to their
 # control (same seed), so the ratios are exactly 1 and the first years add nothing.
@@ -18,8 +18,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures/4.4"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 prov <- jsonlite::read_json(file.path(in_root, "BOR_I1", "MC03", "provenance.json"))
 herb_years <- (prov$Tinit + 1):(prov$Tinit + prov$HerbDuration)

@@ -7,8 +7,8 @@ library(reshape2)
 df_BE2TH <- readr::read_csv("Input-EFSA/BE2TH_cleaned.csv")
 
 # figures for the report (A4 text width ~16 cm)
-PATH_FIG = "EFSA_REPORT/figures/"
-dir.create(PATH_FIG, showWarnings = FALSE)
+PATH_FIG = "Output-EFSA/report/be2th_species/0_figures/"
+dir.create(PATH_FIG, recursive = TRUE, showWarnings = FALSE)
 
 
 # Extract just the biome columns mentioned in the plots

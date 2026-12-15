@@ -17,7 +17,7 @@ source(file.path(Sys.getenv("IBC_ROOT", "."), "Input-EFSA", "02_simulation_setti
 
 args <- commandArgs(trailingOnly = TRUE)
 part <- if (length(args) >= 1) args[1] else "all"
-out_root <- if (length(args) >= 2) args[2] else "outputs/4.1_single_species"
+out_root <- if (length(args) >= 2) args[2] else "Output-EFSA/new_runs/4.1_single_species"
 ncores <- as.integer(if (length(args) >= 3) args[3] else parallel::detectCores())
 stopifnot(part %in% c("stressors", "variability", "all"))
 

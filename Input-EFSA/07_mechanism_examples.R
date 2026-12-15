@@ -1,7 +1,7 @@
 # §4.4 Weekly dynamics of one community: one species and the whole community, all stressors
 #
 #   Rscript Input-EFSA/07_mechanism_examples.R [in_root] [fig_dir]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary
 # For each case below, two figures (level z05 for the 6 stressors, one column each):
 #   fig_4.4_mechanism_<biome>_<MC>_<species>.png  every Pt_ output of the species
 #   fig_4.4_mechanism_<biome>_<MC>_community.png  every Grd_ output that varies in time
@@ -13,8 +13,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary"
 
 cases <- list(
   list(biome = "ALP_I1", MC = 3, species = c("Veronica_polita")),

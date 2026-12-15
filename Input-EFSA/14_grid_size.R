@@ -2,9 +2,9 @@
 # grids of 10 x 10 to 173 x 173 cells (run_4.3_control_design.R, designs g010-g173)
 #
 #   Rscript Input-EFSA/14_grid_size.R [in_dir] [ref_dir] [fig_dir]
-#   defaults: outputs/grid-2026-10-30/4.3_control_design/BOR_I1
-#             outputs/control-2026-10-28/4.3_control_design/BOR_I1/full
-#             EFSA_REPORT/figures/4.3
+#   defaults: Output-EFSA/report/4.3_control_design/BOR_I1
+#             Output-EFSA/report/4.2_control/BOR_I1/full
+#             Output-EFSA/report/4.3_control_design/0_figures
 # ref_dir: the full pool at 173 x 173 with trampling (tramp = 0.1, as in §4.4), drawn in grey
 #   for comparison (other seeds). Skipped if missing.
 # All values at week 20 of each year; dominance = mean number of plants over the last 10 years.
@@ -14,9 +14,9 @@ suppressPackageStartupMessages(library(patchwork))
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(i, default) if (length(args) >= i) args[i] else default
-in_dir <- arg(1, "outputs/grid-2026-10-30/4.3_control_design/BOR_I1")
-ref_dir <- arg(2, "outputs/control-2026-10-28/4.3_control_design/BOR_I1/full")
-fig_dir <- arg(3, "EFSA_REPORT/figures/4.3")
+in_dir <- arg(1, "Output-EFSA/report/4.3_control_design/BOR_I1")
+ref_dir <- arg(2, "Output-EFSA/report/4.2_control/BOR_I1/full")
+fig_dir <- arg(3, "Output-EFSA/report/4.3_control_design/0_figures")
 week <- 20
 last_years <- 10
 n_top <- 25

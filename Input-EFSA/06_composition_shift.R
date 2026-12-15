@@ -1,7 +1,7 @@
 # §4.4 The herbicide changes the composition of the community, not its size
 #
 #   Rscript Input-EFSA/06_composition_shift.R [in_root] [fig_dir] [level]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures z05
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary z05
 # Species of each community are split into "sensitive" (effect >= 0.2 at the level) and
 # "other" species. For each group and for the whole community, the relative change of the
 # number of individuals (week 20) between a run and the control is
@@ -24,8 +24,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary"
 lev <- if (length(args) >= 3) args[3] else "z05"
 threshold <- 0.2
 week <- 20

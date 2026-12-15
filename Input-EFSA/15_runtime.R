@@ -2,9 +2,9 @@
 # number of species (Chapter 1, cost of the simulations)
 #
 #   Rscript Input-EFSA/15_runtime.R [grid_dir] [control_dir] [fig_dir]
-#   defaults: outputs/grid-2026-10-30/4.3_control_design/BOR_I1   (grid series, no trampling)
-#             outputs/control-2026-10-28/4.3_control_design       (173 x 173, trampling on)
-#             EFSA_REPORT/figures/1
+#   defaults: Output-EFSA/report/4.3_control_design/BOR_I1   (grid series, no trampling)
+#             Output-EFSA/report/4.2_control       (173 x 173, trampling on)
+#             Output-EFSA/report/1_runtime/0_figures
 # Times are those written in runs.csv: wall time of one run when 5 runs share one Scaleway
 # Serverless job of 6 vCPU (one run per core, AMD EPYC). A power law t = a * cells^b is fitted
 # on all the grids (10 x 10 to 350 x 350, no trampling); the table extrapolates it up to 1000 x 1000 cells.
@@ -15,9 +15,9 @@ suppressPackageStartupMessages(library(patchwork))
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(i, default) if (length(args) >= i) args[i] else default
-grid_dir <- arg(1, "outputs/grid-2026-10-30/4.3_control_design/BOR_I1")
-ctl_dir <- arg(2, "outputs/control-2026-10-28/4.3_control_design")
-fig_dir <- arg(3, "EFSA_REPORT/figures/1")
+grid_dir <- arg(1, "Output-EFSA/report/4.3_control_design/BOR_I1")
+ctl_dir <- arg(2, "Output-EFSA/report/4.2_control")
+fig_dir <- arg(3, "Output-EFSA/report/1_runtime/0_figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 read_runs <- function(f) {

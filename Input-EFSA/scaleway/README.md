@@ -57,8 +57,8 @@ than your personal keys, if you prefer.
 bash Input-EFSA/scaleway/submit.sh dryrun 2 BOR_I1          # S4.1 dry run: 2 communities
 bash Input-EFSA/scaleway/submit.sh main-2026-10-30 10        # S4.2: 9 biomes x 10 MC = 90 job runs
 scw jobs run list -o human                                   # states
-bash Input-EFSA/scaleway/fetch.sh main-2026-10-30            # -> outputs/main-2026-10-30/
-Rscript Input-EFSA/run_4.4_stressor_effects.R check outputs/main-2026-10-30/4.4_stressor_effects 10
+bash Input-EFSA/scaleway/fetch.sh main-2026-10-30            # -> Output-EFSA/_fetch/main-2026-10-30/
+Rscript Input-EFSA/run_4.4_stressor_effects.R check Output-EFSA/_fetch/main-2026-10-30/4.4_stressor_effects 10
 ```
 
 A failed community is started again with the same biome and MC (same seed, same result if
@@ -73,5 +73,5 @@ job run per size; 5 runs in parallel, about 50 min at 250 x 250 and 8 h at 700 x
 ```bash
 BIOMES="BOR_I1" bash Input-EFSA/scaleway/submit_4.3.sh grid-2026-10-30 g010 g025 g050 g100 g173
 BIOMES="BOR_I1" bash Input-EFSA/scaleway/submit_4.3.sh grid-2026-10-30 g250 g350 g500 g700
-bash Input-EFSA/scaleway/fetch.sh grid-2026-10-30        # -> outputs/grid-2026-10-30/4.3_control_design/BOR_I1/g*/
+bash Input-EFSA/scaleway/fetch.sh grid-2026-10-30        # -> Output-EFSA/_fetch/grid-2026-10-30/4.3_control_design/BOR_I1/g*/
 ```

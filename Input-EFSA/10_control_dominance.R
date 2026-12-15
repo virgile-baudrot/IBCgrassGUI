@@ -2,9 +2,9 @@
 # number of species at the start (report section "Analysis of Control", old Fig. 4.4-4.11)
 #
 #   Rscript Input-EFSA/10_control_dominance.R [in_4.3] [in_4.4] [fig_dir] [example_biome]
-#   defaults: outputs/control-2026-10-28/4.3_control_design
-#             outputs/main-2026-10-27/4.4_stressor_effects
-#             EFSA_REPORT/figures/4.2
+#   defaults: Output-EFSA/report/4.2_control
+#             Output-EFSA/report/4.4_stressor_effects
+#             Output-EFSA/report/4.2_control/0_figures
 #             BOR_I1
 # in_4.3: outputs of run_4.3_control_design.R, designs full, s50, s25 and s10 (nested random
 #   subsets of the biome pool, 5 replicates, 173 x 173 cells, 50 years, no herbicide).
@@ -18,9 +18,9 @@ suppressPackageStartupMessages(library(patchwork))
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(i, default) if (length(args) >= i) args[i] else default
-in43 <- arg(1, "outputs/control-2026-10-28/4.3_control_design")
-in44 <- arg(2, "outputs/main-2026-10-27/4.4_stressor_effects")
-fig_dir <- arg(3, "EFSA_REPORT/figures/4.2")
+in43 <- arg(1, "Output-EFSA/report/4.2_control")
+in44 <- arg(2, "Output-EFSA/report/4.4_stressor_effects")
+fig_dir <- arg(3, "Output-EFSA/report/4.2_control/0_figures")
 example <- arg(4, "BOR_I1")
 week <- 20
 last_years <- 10

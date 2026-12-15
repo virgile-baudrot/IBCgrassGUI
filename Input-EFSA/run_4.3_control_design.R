@@ -27,7 +27,7 @@ source(file.path(Sys.getenv("IBC_ROOT", "."), "Input-EFSA", "02_simulation_setti
 args <- commandArgs(trailingOnly = TRUE)
 biome <- if (length(args) >= 1) args[1] else "BOR_I1"
 design <- if (length(args) >= 2) args[2] else "all"
-out_root <- if (length(args) >= 3) args[3] else "outputs/4.3_control_design"
+out_root <- if (length(args) >= 3) args[3] else "Output-EFSA/new_runs/4.3_control_design"
 ncores <- as.integer(if (length(args) >= 4) args[4] else parallel::detectCores())
 stopifnot(biome %in% BIOMES, design %in% c("full", "nodom", "r20", "all", "s50", "s25", "s10", "nested", "grid",
                                     "g010", "g025", "g050", "g100", "g173", "g250", "g300", "g350",

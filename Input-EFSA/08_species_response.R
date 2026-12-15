@@ -1,7 +1,7 @@
 # §4.4 Response of each species against its effect, for several Pt_ outputs
 #
 #   Rscript Input-EFSA/08_species_response.R [in_root] [fig_dir] [level]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures z05
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary z05
 # One point per species and community (90 x 20 = 1 800 per panel), one panel per run type
 # (null run and the 6 stressors at the level). For variable v:
 #   x: effect of the species at the level (its SSD draw)
@@ -17,8 +17,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/supplementary"
 lev <- if (length(args) >= 3) args[3] else "z05"
 threshold <- 0.2
 week <- 20

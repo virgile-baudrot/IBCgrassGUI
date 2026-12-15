@@ -1,7 +1,7 @@
 # §4.4 Endpoints as the mean over the 30 weeks of each year (instead of week 20)
 #
 #   Rscript Input-EFSA/18_yearly_mean_endpoints.R [in_root] [fig_dir]
-#   defaults: outputs/main-2026-10-27/4.4_stressor_effects EFSA_REPORT/figures/4.4/yearly_mean
+#   defaults: Output-EFSA/report/4.4_stressor_effects Output-EFSA/report/4.4_stressor_effects/0_figures/yearly_mean
 # Scripts 04, 09 and 16 take the endpoints in week 20 of each year. The weekly outputs
 # (script 17) show that the effects of survival and biomass are largest just after the
 # application in week 1 and partly gone in week 20. Here each endpoint is computed every
@@ -18,8 +18,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 args <- commandArgs(trailingOnly = TRUE)
-in_root <- if (length(args) >= 1) args[1] else "outputs/main-2026-10-27/4.4_stressor_effects"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures/4.4/yearly_mean"
+in_root <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.4_stressor_effects"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.4_stressor_effects/0_figures/yearly_mean"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 set.seed(2021)
 n_boot <- 1000
