@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run one simulation script and copy its outputs to Object Storage.
 # Environment:
-#   SCRIPT  run_4.4_stressor_effects.R | run_4.3_control_design.R | run_4.1_single_species.R
+#   SCRIPT  run_4.4_stressor_effects.R | run_4.3_control_design.R | run_4.1_single_species.R (in Input-EFSA/run/)
 #   ARGS    script arguments before out_dir, e.g. "BOR_I1 3" (4.4), "BOR_I1 all" (4.3), "all" (4.1)
 #   NCORES  cores used (default: all)
 #   BUCKET, PREFIX  destination s3://BUCKET/PREFIX/ (if BUCKET is empty, nothing is copied)
@@ -12,7 +12,7 @@ OUT=/tmp/out
 mkdir -p "$OUT"
 # shellcheck disable=SC2086
 LOG="$OUT/job_$(hostname).log"
-Rscript "Input-EFSA/${SCRIPT:-run_4.4_stressor_effects.R}" ${ARGS:-} "$OUT" "${NCORES:-$(nproc)}" > "$LOG" 2>&1
+Rscript "Input-EFSA/run/${SCRIPT:-run_4.4_stressor_effects.R}" ${ARGS:-} "$OUT" "${NCORES:-$(nproc)}" > "$LOG" 2>&1
 status=$?
 cat "$LOG"
 if [ -n "${BUCKET:-}" ]; then

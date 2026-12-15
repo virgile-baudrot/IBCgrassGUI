@@ -4,7 +4,7 @@
 #   bash Input-EFSA/scaleway/submit_4.3.sh <prefix> [design ...]
 #   e.g. bash Input-EFSA/scaleway/submit_4.3.sh control-2026-10-28 full s50 s25 s10
 #        BIOMES="BOR_I1" bash Input-EFSA/scaleway/submit_4.3.sh test full
-# Designs are those of run_4.3_control_design.R ("nodom" needs the "full" outputs in the same
+# Designs are those of Input-EFSA/run/run_4.3_control_design.R ("nodom" needs the "full" outputs in the same
 # job and cannot run alone here). A failed job run is started again with the same arguments.
 set -euo pipefail
 JOB_ID="${JOB_ID:-b7b866d3-b307-4011-816c-9acfdeacd3af}" # job definition "ibcgrass-efsa"

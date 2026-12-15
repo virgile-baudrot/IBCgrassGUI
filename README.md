@@ -81,15 +81,12 @@ Sizes measured at 100 x 100, 10 years, 88 species, `LogEvery` = 1: `Plants_` 33 
 - `Model-files/tools/ibc_grid_animation.R`, `Model-files/tools/examples/grid_log/`: animation and snapshots of the grid layers (see above).
 - `Model-files/tools/ibc_grid_compare.R`, `ibc_draw.R`, `Model-files/tools/examples/grid_log/herbicide/`: control and treatment side by side, and the drawing functions shared by both scripts (see above).
 - `Model-files/PERFORMANCE_AND_GRID_OUTPUT.md`: profile of the model, speed-up options (threads, GPU, Rust) and design of the plant log.
-- `Input-EFSA/`: scripts of the report.
-  - `00_*.R`, `01_create_BE2TH_FieldEdge.R`: species input built from the BE2TH trait data base (life span mapped to the trait `MaxAge`, species with a missing trait removed).
-  - `02_simulation_setting.R`: settings and helpers shared by the run scripts (species sensitivity distribution in txt mode, seeds, call of the model).
-  - `run_4.1_single_species.R`, `run_4.3_control_design.R`, `run_4.4_stressor_effects.R`: one run script per section of Chapter 4. Each run has its own directory, its seed and a `provenance*.json` file.
-  - `04_output_analysis.R` to `18_yearly_mean_endpoints.R` (except `11`), `BE2TH_explore.R`: figures and tables of the report (§1, §4.2 to §4.4). The section and the figure are given at the top of each script.
+- `Input-EFSA/`: scripts and input data of the report, in folders that mirror `Output-EFSA/` (see [`Input-EFSA/README.md`](Input-EFSA/README.md)).
+  - `data/`: the BE2TH trait data base and the species pool built from it; `prepare/`: the scripts that build it (life span mapped to the trait `MaxAge`, species with a missing trait removed).
+  - `lib/`: functions shared by the scripts (settings and call of the model, analysis of the outputs, habitat communities).
+  - `run/`: one run script per section of Chapter 4. Each run has its own directory, its seed and a `provenance*.json` file.
+  - `report/`, `appendix-belowres/`, `setac2027/`: figures and tables, one folder per folder of `Output-EFSA/`.
   - `scaleway/`: Docker image and scripts used to run §4.3 and §4.4 on Scaleway Serverless Jobs.
-  - `archive/`: earlier scripts, kept for the record. They are not used for the figures of the report.
-  - `03_single_species_stressors.R`, `03_single_species_variability.R`: figures of §4.1.
-  - `19_species_cooccurrence.R`, `habitat_communities.R`, `21_task2_belowres_compare.R`: appendix on below-ground resources (habitat-constrained communities, comparison of the resource levels).
 - `Output-EFSA/`: the simulation outputs and the figures of the report, one folder per section, each with its runs and a `0_figures/` subfolder (the `0_` puts it first in the folder) (stored with Git LFS, see below).
 - `Dockerfile`, `Dockerfile.vnc`, `start.sh`, `run_control.R`, `run_herbicide.R`: run the model without the GUI, or the GUI in a browser (see the end of this file).
 
@@ -106,32 +103,33 @@ repository were removed. R and the packages are installed by the Dockerfiles ins
 ### Simulation outputs and figures (`Output-EFSA/`, Git LFS)
 
 The outputs are stored with [Git LFS](https://git-lfs.com) (about 6 GB). Install Git LFS
-before cloning, or run `git lfs pull` after the clone.
+before cloning, or run `git lfs pull` after the clone. A short description of every folder is in
+[`Output-EFSA/README.md`](Output-EFSA/README.md).
 
-| Folder | Content | Read by |
+| Folder | Content | Read by (in `Input-EFSA/`) |
 |---|---|---|
-| `Output-EFSA/report/1_runtime/0_figures/` | §1, run time against grid size | `15` |
-| `Output-EFSA/report/be2th_species/0_figures/` | species of the BE2TH pools (co-occurrence between biomes, traits, species and PFTs) | `BE2TH_explore.R` |
-| `Output-EFSA/report/4.1_single_species/` | §4.1, single species (stressors and variability) | `Input-EFSA/03_single_species_*.R` |
-| `Output-EFSA/report/4.2_control/` | §4.2 and §4.3.1, control runs (9 biomes, 4 initial sizes, 5 replicates); the figures of §4.3.1 are in `4.3_control_design/0_figures/` | `10`, `12`, `13`, `15` |
-| `Output-EFSA/report/4.3_control_design/` | §4.3.2, grid sizes 10 x 10 to 350 x 350 (Boreal pool); figures of §4.3.1 and §4.3.2 | `14`, `15` |
-| `Output-EFSA/report/4.4_stressor_effects/` | §4.4, stressor effects (9 biomes, 10 communities per biome, SSD levels z01 to z09), below-ground resources 90. `0_figures/`: figures of the report (`16`), `ssd/` (`05`), `weekly/` (`17`), `yearly_mean/` (`18`), `supplementary/` (`04`, `06` to `09`) | `04` to `10`, `16` to `18` |
-| `Output-EFSA/appendix-belowres/random_b090` | link to `report/4.4_stressor_effects` (the same runs, not a copy) | `21` |
-| `Output-EFSA/appendix-belowres/random_b060`, `random_b040` | §4.4 design with below-ground resources 60 and 40: same communities, seeds and runs, only the resource changes | `21` |
-| `Output-EFSA/appendix-belowres/habitat_b090`, `habitat_b060`, `habitat_b040` | §4.4 design with habitat-constrained communities (field-margin types), below-ground resources 90, 60 and 40 | `21` (`COMMUNITY=habitat`) |
-| `Output-EFSA/appendix-belowres/0_figures/` | tables and figures of the appendix: `cooccurrence/` (`19`), `random/` and `habitat/` (`21`) | |
-| `Output-EFSA/setac2027/` | abstract and figures for SETAC Europe 2027 | `11` |
+| `Output-EFSA/report/1_runtime/0_figures/` | §1, run time against grid size | `report/1_runtime/runtime.R` |
+| `Output-EFSA/report/be2th_species/` | species of the BE2TH pools (co-occurrence between biomes, traits, species and PFTs) | `report/be2th_species/BE2TH_explore.R` |
+| `Output-EFSA/report/4.1_single_species/` | §4.1, single species (stressors and variability) | `report/4.1_single_species/*.R` |
+| `Output-EFSA/report/4.2_control/` | §4.2 and §4.3.1, control runs (9 biomes, 4 initial sizes, 5 replicates); the figures of §4.3.1 are in `4.3_control_design/0_figures/` | `report/4.2_control/`, `report/4.3_control_design/01`, `02`, `report/1_runtime/` |
+| `Output-EFSA/report/4.3_control_design/` | §4.3.2, grid sizes 10 x 10 to 350 x 350 (Boreal pool); figures of §4.3.1 and §4.3.2 | `report/4.3_control_design/03`, `report/1_runtime/` |
+| `Output-EFSA/report/4.4_stressor_effects/` | §4.4, stressor effects (9 biomes, 10 communities per biome, SSD levels z01 to z09), below-ground resources 90. `0_figures/`: figures of the report (`09`), `ssd/` (`02`), `weekly/` (`07`), `yearly_mean/` (`08`), `supplementary/` (`01`, `03` to `06`) | `report/4.4_stressor_effects/01` to `09`, `report/4.2_control/`, `setac2027/` |
+| `Output-EFSA/appendix-belowres/random_b090` | link to `report/4.4_stressor_effects` (the same runs, not a copy) | `appendix-belowres/02_compare.R` |
+| `Output-EFSA/appendix-belowres/random_b060`, `random_b040` | §4.4 design with below-ground resources 60 and 40: same communities, seeds and runs, only the resource changes | `appendix-belowres/02_compare.R` |
+| `Output-EFSA/appendix-belowres/habitat_b090`, `habitat_b060`, `habitat_b040` | §4.4 design with habitat-constrained communities (field-margin types), below-ground resources 90, 60 and 40 | `appendix-belowres/02_compare.R` (`COMMUNITY=habitat`) |
+| `Output-EFSA/appendix-belowres/0_figures/` | tables and figures of the appendix: `cooccurrence/` (`appendix-belowres/01`), `random/` and `habitat/` (`appendix-belowres/02`); in each, `par_b090/`, `par_b060/`, `par_b040/` (PaR over time, `report/4.4_stressor_effects/06`, then `09` with `PAR_ONLY=1`) and `ssd/` (`report/4.4_stressor_effects/02`; for `random/` a link to the §4.4 figures) | |
+| `Output-EFSA/setac2027/` | figures for SETAC Europe 2027 | `setac2027/figures.R` |
 
 Each run directory holds the `Grd.csv.gz` and `Pt.csv.gz` outputs of the model, `runs.csv` and a
 `provenance*.json` file (date, commit, seed and settings of the run). The figures are drawn
 from the repository root, for example:
 
 ```bash
-Rscript Input-EFSA/16_report_4.4_figures.R
+Rscript Input-EFSA/report/4.4_stressor_effects/09_report_figures.R
 ```
 
 To run the simulations again, build the model (`make -C Model-files`) and run the
-`Input-EFSA/run_*.R` script of the section (new runs go to `Output-EFSA/new_runs/`, published runs are not overwritten). The full §4.4 design was run on Scaleway
+`Input-EFSA/run/run_*.R` script of the section (new runs go to `Output-EFSA/new_runs/`, published runs are not overwritten). The full §4.4 design was run on Scaleway
 (`Input-EFSA/scaleway/README.md`).
 
 ---

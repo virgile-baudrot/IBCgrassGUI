@@ -10,9 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends g++ make rclone
 WORKDIR /opt/IBCgrass
 COPY Model-files/*.cpp Model-files/*.h Model-files/Makefile Model-files/
 RUN make -C Model-files clean && make -C Model-files -j"$(nproc)" && rm -f Model-files/*.o
-COPY Input-EFSA/02_simulation_setting.R Input-EFSA/run_4.1_single_species.R \
-     Input-EFSA/run_4.3_control_design.R Input-EFSA/run_4.4_stressor_effects.R \
-     Input-EFSA/BE2TH_cleaned.csv Input-EFSA/
+COPY Input-EFSA/lib/simulation.R Input-EFSA/lib/habitat_communities.R Input-EFSA/lib/
+COPY Input-EFSA/run/run_4.1_single_species.R Input-EFSA/run/run_4.3_control_design.R \
+     Input-EFSA/run/run_4.4_stressor_effects.R Input-EFSA/run/
+COPY Input-EFSA/data/BE2TH_cleaned.csv Input-EFSA/data/BE2TH_ecogroups.txt Input-EFSA/data/
 COPY Input-EFSA/scaleway/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 ARG IBC_COMMIT=unknown

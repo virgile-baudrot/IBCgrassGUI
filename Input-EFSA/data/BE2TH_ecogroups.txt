@@ -1,0 +1,414 @@
+# Expert-based ecological groups of the BE2TH I1 species (draft v2, 14 Dec 2026, to be checked).
+# v2: corrections after the review by gemini-3.1-pro-preview (cooccurrence/review_gemini_2026-12-14.md):
+#   RUP split into DAU and NIT; crops flagged CROP (no ecological group, drawn apart); 10 species reassigned.
+# One line per species: Species;memberships. Membership 1 = main group, .5 = secondary group.
+# Groups (vegetation of arable land and field margins, EUNIS I1 / E / E5):
+#   CAL  basiphilous segetal weeds of cereals (Caucalidion, Stellarietea on base-rich soils)
+#   ACI  acidophilous segetal weeds, sandy soils (Aperion, Arnoseridion, Scleranthion)
+#   HOE  nitrophilous weeds of root crops and summer crops (Panico-Setarion, Veronico-Euphorbion)
+#   RUA  annual ruderals, trampled places (Sisymbrion, Polygonion avicularis)
+#   DAU  dry to mesic perennial and biennial ruderals (Dauco-Melilotion, Onopordion, Convolvulo-Agropyrion)
+#   NIT  nitrophilous tall herbs of moist margins and hedge foot (Galio-Urticetea, Arction)
+#   MES  mesic grasslands, grassy margins (Molinio-Arrhenatheretea)
+#   DRY  dry and steppic grasslands, rocky ground (Festuco-Brometea, Koelerio-Corynephoretea)
+#   MED  Mediterranean and Macaronesian annual vegetation (Stellarietea of the south, Hordeion leporini, Thero-Brachypodietea)
+#   WET  wet and moist disturbed ground (Bidentetea, Isoeto-Nanojuncetea, Agrostietea stoloniferae)
+# CROP: sown crop (cereals, maize, potato); no ecological group. Medicago sativa is treated as feral (DAU).
+Abutilon theophrasti;HOE1
+Achillea crithmifolia;DRY1
+Achillea millefolium aggr.;MES1 DRY.5 DAU.5
+Achillea setacea;DRY1
+Adonis aestivalis;CAL1
+Adonis eriocalycina;CAL1 MED.5
+Adonis flammea;CAL1
+Adonis microcarpa;CAL1 MED1
+Aegilops triuncialis;MED1 DRY.5
+Aethionema saxatile;DRY1
+Aethusa cynapium;HOE1 CAL.5
+Agrostemma githago;CAL.5 ACI.5
+Agrostis capillaris;MES1 ACI.5 DRY.5
+Agrostis gigantea;WET.5 MES.5 NIT.5
+Agrostis stolonifera;WET1 MES.5
+Ajuga chamaepitys;CAL1 DRY.5
+Alcea acaulis;DRY1 DAU.5
+Alopecurus myosuroides;CAL.5 ACI.5 WET.5
+Alyssum simplex;DRY1 MED.5
+Amaranthus albus;HOE1 RUA.5
+Amaranthus blitoides;HOE1 RUA.5
+Amaranthus hybridus;HOE1
+Amaranthus retroflexus;HOE1 RUA.5
+Ambrosia artemisiifolia;HOE1 RUA1
+Anacyclus clavatus;MED1 RUA.5
+Anagallis arvensis;HOE.5 CAL.5
+Anagallis foemina;CAL1
+Anchusa azurea;MED1 DAU.5
+Androsace maxima;CAL1 DRY.5
+Anemone blanda;DRY.5
+Anisantha diandra;MED1 RUA.5
+Anisantha rigida;MED1
+Anisantha sterilis;RUA1 MED.5
+Anisantha tectorum;DRY1 RUA.5
+Anogramma leptophylla;MED.5 DRY.5
+Anthemis arvensis;ACI1
+Anthemis ruthenica;ACI1 DRY.5
+Anthoxanthum aristatum;ACI1
+Apera spica-venti;ACI1
+Aphanes arvensis;ACI1
+Apium graveolens;WET1
+Arabidopsis thaliana;ACI1 RUA.5
+Arabis laxa;DRY1
+Arabis verna;MED1
+Arenaria leptoclados;DRY.5 MED.5 CAL.5
+Arenaria serpyllifolia;DRY1 RUA.5 CAL.5
+Argentina anserina;WET1 RUA.5
+Arnoseris minima;ACI1
+Arrhenatherum elatius;MES1 DAU.5
+Artemisia austriaca;DRY1 DAU.5
+Artemisia santonicum;DRY1
+Artemisia vulgaris;NIT1 DAU.5
+Asparagus officinalis;DRY1
+Asperula arvensis;CAL1 MED.5
+Asperula cynanchica;DRY1
+Asplenium ceterach;DRY.5
+Asplenium obovatum;DRY.5 MED.5
+Astragalus glycyphyllos;DAU.5 MES.5
+Atriplex patula;HOE1 RUA.5
+Avena barbata;MED1
+Avena fatua;CAL1 HOE.5
+Avena sativa;CROP
+Avena sterilis;MED1 CAL.5
+Barbarea intermedia;HOE.5 RUA.5 WET.5
+Bidens pilosus;HOE1 MED.5
+Bifora radians;CAL1
+Bifora testiculata;CAL1 MED.5
+Biscutella auriculata;MED1 CAL.5
+Briza maxima;MED1
+Bromopsis inermis;DAU1 DRY.5
+Bromus arvensis;CAL.5 DRY.5 RUA.5
+Bromus hordeaceus;MES.5 RUA.5 MED.5
+Bromus secalinus;ACI.5 CAL.5
+Bufonia tenuifolia;DRY1
+Buglossoides arvensis;CAL1
+Bupleurum affine;CAL.5 DRY.5
+Bupleurum commutatum;DRY1
+Calendula arvensis;MED1 HOE.5
+Calystegia sepium;WET1 NIT.5
+Camelina microcarpa;CAL1 DRY.5
+Camelina rumelica;CAL1 DRY.5
+Campanula rapunculoides;DAU1 CAL.5
+Capsella bursa-pastoris;RUA1 HOE.5
+Cardamine hirsuta;HOE1 RUA.5
+Carduus acanthoides;DAU1
+Carduus tenuiflorus;MED1 DAU.5
+Carex praecox;DRY1 MES.5
+Carthamus lanatus;MED.5 DAU.5 DRY.5
+Caucalis platycarpos;CAL1
+Centaurea diffusa;DAU.5 DRY.5 RUA.5
+Centaurea scabiosa;DRY1 DAU.5
+Centaurea solstitialis;MED1 RUA.5
+Centranthus calcitrapae;MED1
+Cerastium cerastoides;WET.5 MES.5
+Cerastium comatum;MED.5 DRY.5
+Cerastium fontanum subsp. vulgare;MES1
+Cerastium glomeratum;MED.5 HOE.5 RUA.5
+Ceratochloa cathartica;DAU.5 MED.5 MES.5
+Chenopodiastrum hybridum;HOE1 RUA.5
+Chenopodium album aggr.;HOE1 RUA.5
+Chenopodium vulvaria;RUA1
+Cichorium intybus;DAU1 RUA.5
+Cirsium arvense;NIT1 DAU.5 HOE.5
+Clematis flammula;MED.5
+Conringia orientalis;CAL1
+Consolida hispanica;CAL1 MED.5
+Consolida regalis;CAL1
+Convolvulus arvensis;DAU1 HOE.5 CAL.5
+Convolvulus cantabrica;DRY1
+Coronilla scorpioides;MED1 CAL.5
+Corydalis conorhiza;MES.5
+Corydalis solida;MES.5
+Cota austriaca;CAL.5 RUA.5 DRY.5
+Cota tinctoria;DRY1 DAU.5
+Crepis setosa;CAL.5 DAU.5 MED.5
+Crepis tectorum;ACI.5 RUA.5 DRY.5
+Cyanus segetum;ACI1 CAL.5
+Cynanchum acutum;NIT.5 WET.5
+Cynodon dactylon;HOE.5 RUA.5 MED.5
+Cyperus rotundus;HOE1 MED.5
+Dactylis glomerata;MES1 DAU.5
+Dasypyrum villosum;MED1 DRY.5
+Daucus carota;DAU1 MES.5
+Descurainia sophia;RUA1
+Dianthus corymbosus;DRY1
+Dianthus pseudarmeria;DRY1
+Digitaria sanguinalis;HOE1
+Diplotaxis erucoides;MED1 HOE.5
+Diplotaxis muralis;RUA1
+Diplotaxis tenuifolia;DAU1 RUA.5
+Draba verna aggr.;DRY.5 ACI.5 RUA.5
+Echinochloa crus-galli;HOE1 WET.5
+Echium italicum;DRY.5 DAU.5 MED.5
+Elytrigia repens aggr.;DAU1 HOE.5
+Equisetum arvense;HOE1 WET.5
+Equisetum variegatum;WET1
+Eragrostis minor;RUA1
+Erigeron annuus;DAU1
+Erigeron canadensis;RUA1 HOE.5
+Erigeron sumatrensis;RUA1 MED.5
+Erodium cicutarium;RUA.5 ACI.5 DRY.5
+Erucaria hispanica;MED1
+Eryngium campestre;DRY1
+Erysimum cheiranthoides;HOE1
+Erysimum pulchellum;DRY1
+Erysimum repandum;CAL.5 RUA.5
+Euphorbia chamaesyce;RUA.5 MED.5 HOE.5
+Euphorbia esula;DAU.5 DRY.5
+Euphorbia exigua;CAL1
+Euphorbia falcata;CAL1
+Euphorbia helioscopia;HOE1
+Euphorbia peplus;HOE1
+Euphorbia seguieriana;DRY1
+Euphorbia serrata;MED1
+Falcaria vulgaris;CAL.5 DAU.5 DRY.5
+Fallopia convolvulus;HOE.5 CAL.5 ACI.5
+Filago pyramidata;MED1
+Fumaria densiflora;CAL1 MED.5
+Fumaria muralis;MED.5 HOE.5
+Fumaria officinalis;HOE1
+Fumaria parviflora;CAL1 MED.5
+Galactites tomentosus;MED1
+Galeopsis speciosa;HOE.5 ACI.5
+Galeopsis tetrahit aggr.;HOE.5 ACI.5 NIT.5
+Galinsoga parviflora;HOE1
+Galinsoga quadriradiata;HOE1
+Galium aparine;NIT1 HOE.5
+Galium rubioides;WET.5 MES.5
+Galium spurium;CAL1
+Galium tenuissimum;DRY1
+Galium tricornutum;CAL1
+Galium verrucosum;MED1
+Geranium dissectum;HOE.5 RUA.5 MES.5
+Geranium molle;RUA.5 MES.5 DRY.5
+Geranium purpureum;MED.5
+Geranium pusillum;HOE.5 RUA.5 ACI.5
+Geranium sanguineum;DRY1 DAU.5
+Gladiolus italicus;MED1 CAL.5
+Glebionis segetum;ACI1 MED.5
+Gnaphalium uliginosum;WET1 ACI.5
+Gypsophila muralis;WET.5 ACI.5
+Gypsophila tenuifolia;DRY1
+Helianthemum aegyptiacum;MED1 DRY.5
+Helianthemum canum;DRY1
+Helianthemum nummularium;DRY1
+Heliotropium europaeum;HOE1 MED.5
+Helminthotheca echioides;DAU.5 MED.5
+Herniaria hirsuta;MED.5 RUA.5
+Hibiscus trionum;HOE1
+Holcus lanatus;MES1 WET.5
+Holosteum umbellatum;DRY.5 RUA.5 CAL.5
+Hordeum murinum;RUA1 MED.5
+Hordeum vulgare;CROP
+Huperzia selago;MES.5
+Hypecoum imberbe;MED1 CAL.5
+Hypecoum pendulum;MED1 CAL.5
+Hypericum androsaemum;MES.5
+Hypericum elegans;DRY1
+Inula britannica;WET1 NIT.5
+Juncus bufonius aggr.;WET1
+Kickxia elatine;CAL1
+Kickxia spuria;CAL1
+Knautia arvensis;MES.5 DRY.5
+Lactuca serriola;DAU.5 RUA.5
+Lactuca viminea;DRY.5 DAU.5
+Lamium amplexicaule;HOE1
+Lamium purpureum;HOE1
+Lapsana communis;NIT.5 HOE.5
+Lathyrus aphaca;CAL1 MED.5
+Lathyrus cicera;MED1 CAL.5
+Lathyrus nissolia;MES.5 CAL.5
+Lathyrus tuberosus;CAL1 DAU.5
+Legousia speculum-veneris;CAL1
+Leontodon saxatilis;MES.5 MED.5
+Leopoldia comosa;CAL.5 MED.5 DRY.5
+Lepidium didymum;RUA1 MED.5
+Lepidium draba;DAU1 RUA.5
+Leucanthemum vulgare aggr.;MES1
+Linaria genistifolia;DRY1
+Linaria vulgaris;DAU1
+Linum austriacum;DRY1
+Lipandra polysperma;HOE1 WET.5
+Lolium perenne;MES1 RUA.5
+Lolium rigidum;MED1
+Lolium temulentum;CAL.5 MED.5
+Lotus corniculatus;MES.5 DRY.5
+Lycopsis arvensis;ACI1
+Lythrum virgatum;WET1
+Malva unguiculata;MED.5 DAU.5
+Marrubium vulgare;RUA.5 DRY.5
+Matricaria chamomilla;ACI.5 HOE.5
+Matricaria discoidea;RUA1
+Medicago lupulina;MES.5 DRY.5 DAU.5
+Medicago minima;DRY1
+Medicago monspeliaca;DRY.5 MED.5
+Medicago polymorpha aggr.;MED1
+Medicago sativa;DAU1 MES.5
+Melilotus officinalis;DAU1
+Mentha arvensis;WET1 HOE.5
+Mercurialis annua;HOE1
+Mesembryanthemum nodiflorum;MED1
+Microrrhinum minus;CAL.5 RUA.5
+Misopates orontium;ACI.5 MED.5 HOE.5
+Moenchia erecta;ACI.5 DRY.5
+Myosotis arvensis;ACI.5 HOE.5
+Myosotis sicula;WET.5
+Myosotis stricta;DRY.5 ACI.5
+Neslia paniculata;CAL1
+Nigella arvensis;CAL1
+Nigella damascena;MED1
+Ochlopoa annua;RUA1 HOE.5
+Odontites vulgaris aggr.;MES.5 DAU.5 WET.5
+Oxalis corniculata;HOE.5 RUA.5
+Oxalis debilis;HOE1
+Oxalis latifolia;HOE1
+Oxalis pes-caprae;MED1 HOE.5
+Oxalis stricta;HOE1
+Papaver argemone;ACI1 CAL.5
+Papaver dubium aggr.;ACI.5 CAL.5
+Papaver hybridum;CAL1 MED.5
+Papaver lasiothrix;DRY.5
+Papaver rhoeas;CAL1 HOE.5
+Papaver somniferum;HOE.5 RUA.5
+Parietaria judaica;RUA.5 MED.5
+Paspalum dilatatum;WET.5 MED.5 HOE.5
+Persicaria amphibia;WET1
+Persicaria hydropiper;WET1
+Persicaria lapathifolia;HOE1 WET.5
+Persicaria maculosa;HOE1 WET.5
+Petrorhagia dubia;MED.5 DRY.5
+Phleum pratense;MES1
+Pistacia atlantica;DRY.5
+Pistacia terebinthus;DRY.5
+Plantago lanceolata;MES1
+Plantago major;RUA1 MES.5
+Poa bulbosa;DRY1
+Poa pratensis aggr.;MES1
+Poa trivialis;MES.5 WET.5
+Polycarpon tetraphyllum;MED.5 RUA.5
+Polygonum arenarium;ACI.5 DRY.5
+Polygonum aviculare aggr.;RUA1 HOE.5
+Polygonum equisetiforme;MED.5 RUA.5
+Polypodium vulgare;DRY.5
+Polypogon monspeliensis;WET.5 MED.5
+Polypogon viridis;WET.5 MED.5
+Potentilla argentea;DRY1 ACI.5
+Potentilla reptans;MES.5 NIT.5 WET.5
+Ranunculus arvensis;CAL1
+Ranunculus flammula;WET1
+Ranunculus peltatus;WET1
+Ranunculus repens;WET.5 MES.5 HOE.5
+Ranunculus sardous;WET.5 HOE.5
+Raphanus raphanistrum;ACI1
+Rapistrum rugosum;MED.5 RUA.5 CAL.5
+Reseda lutea;DAU.5 DRY.5
+Reseda phyteuma;MED.5 CAL.5
+Roemeria hybrida;CAL1 MED.5
+Rorippa amphibia;WET1
+Rorippa austriaca;WET.5 DAU.5
+Rorippa palustris;WET1
+Rorippa sylvestris;WET.5 HOE.5
+Rumex acetosella;ACI1 DRY.5
+Rumex crispus;NIT.5 WET.5 MES.5
+Rumex obtusifolius;NIT1 MES.5
+Sagina apetala;ACI.5 RUA.5
+Sagina maritima;WET.5
+Sagina procumbens;RUA.5 WET.5
+Salsola kali aggr.;RUA.5 DRY.5
+Salvia argentea;DRY1
+Salvia pratensis;DRY1 MES.5
+Scandix pecten-veneris aggr.;CAL1
+Scleranthus annuus;ACI1
+Secale cereale;CROP
+Securigera varia;DRY.5 DAU.5
+Senecio leucanthemifolius;MED1
+Senecio vulgaris;HOE1 RUA.5
+Setaria pumila;HOE1
+Setaria verticillata;HOE1
+Setaria viridis;HOE1
+Sherardia arvensis;CAL1
+Silene apetala;MED.5 DRY.5
+Silene baccifera;NIT.5 WET.5
+Silene gallica;ACI.5 MED.5
+Silene latifolia;DAU1
+Silene noctiflora;CAL1
+Silene vulgaris;DRY.5 DAU.5 MES.5
+Sinapis alba;CAL.5 HOE.5
+Sinapis arvensis;CAL1 HOE.5
+Solanum alatum;HOE1
+Solanum nigrum;HOE1
+Solanum tuberosum;CROP
+Sonchus arvensis;HOE.5 DAU.5
+Sonchus asper;HOE1
+Sonchus oleraceus;HOE1 RUA.5
+Sorghum halepense;HOE1 DAU.5
+Spergula arvensis;ACI1 HOE.5
+Spergula pentandra;ACI.5 DRY.5
+Spergularia rubra;ACI.5 RUA.5
+Stachys annua;CAL1
+Stachys arvensis;ACI1
+Stachys palustris;WET1 HOE.5
+Stellaria graminea;MES1 ACI.5
+Stellaria media;HOE1 RUA.5
+Stipa capillata;DRY1
+Symphytum officinale;WET1 NIT.5
+Taeniatherum caput-medusae;DRY.5 MED.5
+Taraxacum sect. Taraxacum;MES1 RUA.5
+Taraxacum serotinum;DRY1
+Teucrium chamaedrys;DRY1
+Thelypteris palustris;WET1
+Thlaspi arvense;HOE.5 CAL.5
+Thymelaea passerina;CAL1 DRY.5
+Tragopogon pratensis;MES1
+Tribulus terrestris;RUA1 DRY.5
+Trifolium arvense;ACI.5 DRY.5
+Trifolium echinatum;MED.5 DRY.5
+Trifolium pratense;MES1
+Trifolium repens;MES1 RUA.5
+Trifolium scabrum;DRY.5 MED.5
+Trinia glauca;DRY1
+Tripleurospermum maritimum aggr.;HOE.5 RUA.5 ACI.5
+Triticosecale rimpaui;CROP
+Triticum aestivum;CROP
+Tropaeolum majus;RUA.5
+Tussilago farfara;DAU.5 WET.5
+Urtica dioica;NIT1
+Urtica urens;HOE.5 RUA.5
+Vaccaria hispanica;CAL1
+Valerianella dentata;CAL1
+Valerianella microcarpa;MED1
+Verbascum pulverulentum;DAU.5 DRY.5
+Verbena officinalis;RUA.5 DAU.5
+Veronica agrestis;HOE1 ACI.5
+Veronica arvensis;ACI.5 DRY.5 HOE.5
+Veronica hederifolia;HOE1
+Veronica persica;HOE1
+Veronica polita;HOE1 CAL.5
+Veronica triphyllos;ACI1
+Veronica verna;DRY.5 ACI.5
+Vicia cracca;MES1
+Vicia grandiflora;CAL.5 DAU.5
+Vicia hirsuta;ACI.5 CAL.5
+Vicia lutea;MED1
+Vicia pannonica;CAL1
+Vicia peregrina;MED1 CAL.5
+Vicia sativa;CAL.5 MES.5
+Vicia sepium;MES1
+Vicia tetrasperma;ACI.5 CAL.5
+Vicia villosa;CAL.5 ACI.5
+Viola arvensis;ACI.5 CAL.5 HOE.5
+Viola tricolor aggr.;ACI1
+Vulpia myuros;ACI.5 DRY.5 RUA.5
+Xanthium orientale;WET.5 HOE.5
+Xanthium spinosum;RUA1
+Xanthium strumarium;RUA.5 WET.5 HOE.5
+Xeranthemum annuum;DRY1
+Xeranthemum cylindraceum;DRY1
+Zea mays;CROP

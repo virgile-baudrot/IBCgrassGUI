@@ -58,7 +58,7 @@ bash Input-EFSA/scaleway/submit.sh dryrun 2 BOR_I1          # S4.1 dry run: 2 co
 bash Input-EFSA/scaleway/submit.sh main-2026-10-30 10        # S4.2: 9 biomes x 10 MC = 90 job runs
 scw jobs run list -o human                                   # states
 bash Input-EFSA/scaleway/fetch.sh main-2026-10-30            # -> Output-EFSA/_fetch/main-2026-10-30/
-Rscript Input-EFSA/run_4.4_stressor_effects.R check Output-EFSA/_fetch/main-2026-10-30/4.4_stressor_effects 10
+Rscript Input-EFSA/run/run_4.4_stressor_effects.R check Output-EFSA/_fetch/main-2026-10-30/4.4_stressor_effects 10
 ```
 
 A failed community is started again with the same biome and MC (same seed, same result if
