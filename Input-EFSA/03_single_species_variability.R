@@ -1,6 +1,6 @@
 # §4.1.2 Single species, stochasticity of controls and treatment: Figures 4.6 (Pt_) and 4.7 (Grd_)
-#   Rscript output-SINGLE/analyze_outputs_300.R [in_dir] [fig_dir]
-#   in_dir: outputs/4.1_single_species/variability (run_4.1_single_species.R variability)
+#   Rscript Input-EFSA/03_single_species_variability.R [in_dir] [fig_dir]
+#   in_dir: Output-EFSA/report/4.1_single_species/variability (run_4.1_single_species.R variability)
 # n replicates of the control and of the survival treatment; replicate i of both uses seed i.
 # Raw figures: mean and 95 % interval (2.5 and 97.5 percentiles) over replicates.
 # Ratio figures:
@@ -10,8 +10,8 @@
 
 source("Input-EFSA/04_output_analysis.R")
 args <- commandArgs(trailingOnly = TRUE)
-in_dir <- if (length(args) >= 1) args[1] else "outputs/4.1_single_species/variability"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_dir <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.1_single_species/variability"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.1_single_species/0_figures"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 prov <- read_provenance(in_dir)
 
@@ -79,19 +79,19 @@ plot_band <- function(s, labels, ncol, title, ylab, ref = NULL) {
 pt <- fread(file.path(in_dir, "Pt.csv.gz"))[, seed := NULL]
 pt <- complete_pt(pt, c("stressor", "rep"), "rep") # zeros when the species is absent
 pt_long <- to_long(pt, names(var_labels))
-save_fig(plot_band(summarise_reps(pt_long, "Value"), var_labels, 2,
+save_fig(plot_band(summarise_reps(pt_long, "Value"), var_labels, 3,
                    "Temporal Dynamics of Model Outputs", "Output Value"),
-         file.path(fig_dir, "fig_4.1_variability_Pt_raw.png"), 16, 16)
-save_fig(plot_band(summarise_reps(pt_long, "Ratio"), var_labels, 2,
+         file.path(fig_dir, "fig_4.1_variability_Pt_raw.png"), 24, 12)
+save_fig(plot_band(summarise_reps(pt_long, "Ratio"), var_labels, 3,
                    "Relative Effects of Herbicide Over Time", "Ratio to control", ref = 1),
-         file.path(fig_dir, "fig_4.1_variability_Pt_ratio.png"), 16, 16)
+         file.path(fig_dir, "fig_4.1_variability_Pt_ratio.png"), 24, 12)
 
 # ---------------- Grd data (Figure 4.7) ----------------
 grd <- fread(file.path(in_dir, "Grd.csv.gz"))
 grd_long <- to_long(grd, names(var_labels_grd))
 save_fig(plot_band(summarise_reps(grd_long, "Value"), var_labels_grd, 3,
                    "Community-Level Dynamics (Grid Outputs)", "Output Value"),
-         file.path(fig_dir, "fig_4.1_variability_Grd_raw.png"), 18, 16)
+         file.path(fig_dir, "fig_4.1_variability_Grd_raw.png"), 24, 13.5)
 save_fig(plot_band(summarise_reps(grd_long, "Ratio"), var_labels_grd, 3,
                    "Relative Herbicide Effects on Community Structure", "Ratio to control", ref = 1),
-         file.path(fig_dir, "fig_4.1_variability_Grd_ratio.png"), 18, 16)
+         file.path(fig_dir, "fig_4.1_variability_Grd_ratio.png"), 24, 13.5)

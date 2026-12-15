@@ -1,13 +1,13 @@
 # §4.1.1 Single species, one run per stressor: Figures 4.1, 4.2 (Pt_) and 4.4, 4.5 (Grd_)
-#   Rscript output-SINGLE/analyze_outputs_100.R [in_dir] [fig_dir]
-#   in_dir: outputs/4.1_single_species/stressors (run_4.1_single_species.R stressors)
+#   Rscript Input-EFSA/03_single_species_stressors.R [in_dir] [fig_dir]
+#   in_dir: Output-EFSA/report/4.1_single_species/stressors (run_4.1_single_species.R stressors)
 # The 7 runs share one seed, so each treatment is compared with the control run of the same
 # seed: the ratio is exactly 1 before the first herbicide year.
 
 source("Input-EFSA/04_output_analysis.R")
 args <- commandArgs(trailingOnly = TRUE)
-in_dir <- if (length(args) >= 1) args[1] else "outputs/4.1_single_species/stressors"
-fig_dir <- if (length(args) >= 2) args[2] else "EFSA_REPORT/figures"
+in_dir <- if (length(args) >= 1) args[1] else "Output-EFSA/report/4.1_single_species/stressors"
+fig_dir <- if (length(args) >= 2) args[2] else "Output-EFSA/report/4.1_single_species/0_figures"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 prov <- read_provenance(in_dir)
 
@@ -69,7 +69,8 @@ plot_lines <- function(long, y, labels, ncol, title, ylab, ref = NULL) {
     theme_minimal() +
     labs(title = title, x = "Time (Years)", y = ylab, color = "Scenarios") +
     theme(strip.text = element_text(face = "bold", size = 9),
-          legend.position = "bottom", legend.title = element_text(face = "bold"))
+          legend.position = "bottom", legend.title = element_text(face = "bold")) +
+    guides(color = guide_legend(nrow = 3))
 }
 
 # ---------------- Pt data (Figures 4.1, 4.2) ----------------
@@ -77,19 +78,21 @@ pt <- fread(file.path(in_dir, "Pt.csv.gz"))[, c("seed", "rep") := NULL][, commun
 pt <- complete_pt(pt, c("community", "stressor"), "community")[, community := NULL]
 pt_long <- to_long(pt, names(var_labels))
 
-save_fig(plot_lines(pt_long, "Value", var_labels, 2, "Temporal Dynamics of Model Outputs", "Output Value"),
-         file.path(fig_dir, "fig_4.1_stressors_Pt_raw.png"), 16, 16)
-save_fig(plot_lines(pt_long, "Ratio_to_Control", var_labels, 2, "Relative Effects of Herbicide Over Time",
+save_fig(plot_lines(pt_long, "Value", var_labels, 3, "Temporal Dynamics of Model Outputs", "Output Value"),
+         file.path(fig_dir, "fig_4.1_stressors_Pt_raw.png"), 24, 12)
+save_fig(plot_lines(pt_long, "Ratio_to_Control", var_labels, 3, "Relative Effects of Herbicide Over Time",
                     "Ratio (Treatment / Control)", ref = 1),
-         file.path(fig_dir, "fig_4.1_stressors_Pt_ratio.png"), 16, 16)
+         file.path(fig_dir, "fig_4.1_stressors_Pt_ratio.png"), 24, 12)
 
 # ---------------- Grd data (Figures 4.4, 4.5) ----------------
 # meanShannon, meanNPFT, NNonClonal, NClonal and NGenets repeat one end-of-run value (R§5.2)
 grd <- fread(file.path(in_dir, "Grd.csv.gz"))
 grd_long <- to_long(grd, names(var_labels_grd))
 
-save_fig(plot_lines(grd_long, "Value", var_labels_grd, 4, "Community-Level Dynamics (Grid Outputs)", "Output Value"),
-         file.path(fig_dir, "fig_4.1_stressors_Grd_raw.png"), 20, 16)
+save_fig(plot_lines(grd_long, "Value", var_labels_grd, 4, "Community-Level Dynamics (Grid Outputs)", "Output Value") +
+           theme(strip.text = element_text(face = "bold", size = 7.5)),
+         file.path(fig_dir, "fig_4.1_stressors_Grd_raw.png"), 24, 13.5)
 save_fig(plot_lines(grd_long, "Ratio_to_Control", var_labels_grd, 4,
-                    "Relative Herbicide Effects on Community Structure", "Ratio (Treatment / Control)", ref = 1),
-         file.path(fig_dir, "fig_4.1_stressors_Grd_ratio.png"), 20, 16)
+                    "Relative Herbicide Effects on Community Structure", "Ratio (Treatment / Control)", ref = 1) +
+           theme(strip.text = element_text(face = "bold", size = 7.5)),
+         file.path(fig_dir, "fig_4.1_stressors_Grd_ratio.png"), 24, 13.5)

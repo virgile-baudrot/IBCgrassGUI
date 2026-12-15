@@ -4,8 +4,10 @@ Individual-based community model for grassland communities: version with herbici
 ## About this fork (EFSA TASK 5-8 report)
 
 This repository is a fork of [JetteReeg/IBCgrassGUI](https://github.com/JetteReeg/IBCgrassGUI)
-(last upstream commit `e0dd994`). It was made by Virgile Baudrot (Qonfluens) for the EFSA
-report "Review of IBC grass model for Risk Assessment" (TASK 5-8). It contains the code used to
+(last upstream commit `e0dd994`). It was made for the EFSA
+report "Review of IBC grass model for Risk Assessment".
+
+It contains the code used to
 run the simulations of the report, the R scripts that draw its figures, the figures, and the
 simulation outputs they are drawn from. The model itself is the one of Jette Reeg; the changes
 listed below are small and are needed to run it in batch on Linux and to pair the runs.
@@ -20,9 +22,65 @@ listed below are small and are needed to run it in batch on Linux and to pair th
 | `SPftTraits.cpp` | The PFT file reader stops with an error when a mandatory trait is missing or is not a number (e.g. `NA`). | Before, such values were read as 0, and `memory = 0` made the run loop without end. `overwintering` and `comp_power` stay optional. |
 | `CGridEnvir.cpp` | The per-plant output buffer (`IndOutData`) is no longer filled. | It was never written to a file. Removing it saves memory and time. No output changes. |
 | `Makefile` (new) | Builds the static command-line binary on Linux: `make -C Model-files`. | None. |
+| `CGridEnvir.cpp` (`setCover`, `GetOutput`) | The cover of each PFT is computed in one pass over the cells, instead of one pass per PFT, and the seeds are counted without copying the PFT name. Same values, added in the same order. PFT names are kept everywhere (no number coding). | **None: `Pt_` and `Grd_` are byte-identical** to the previous binary (checked with `cmp` on control and treatment runs, 100 x 100 and 173 x 173). Runs are **2.3x faster at 100 x 100 and 2.8x faster at 173 x 173** (10 years, 88 species). See `Model-files/PERFORMANCE_AND_GRID_OUTPUT.md`. |
+| `GMHerbicideEffect.cpp`, `RunPara.*`, `CGrid.*`, `CGridEnvir.cpp` | Optional 21st argument `LogEvery` and 22nd argument `LogSeeds`: plant and seed-bank log, to draw the grid as rasters after the run (see "Plant log and rasters" below). | None. The log draws no random number: `Pt_` and `Grd_` are byte-identical with and without it. |
+| `Plant.*`, `CTDPlant.cpp` | Each plant gets a unique number `ID` (kept when a plant is turned into a herbicide plant), written in the plant log. | None. |
+
+### Plant log and rasters (arguments 21 and 22)
+
+```bash
+# 18 usual arguments, then seed, Reseed (0 = none), LogEvery, LogSeeds
+IBCgrassGUI 3 173 50 20 Fieldedge.txt 10 90 100 0 0 0 0 1 10 0 0 1 1  777 0  1 2
+```
+
+- `LogEvery` = n > 0 writes the plants every n weeks (weeks 1, 1+n, 1+2n, ... of the run; `Time` as in `Grd_`). 0 = no log.
+- `LogSeeds` = 1 also writes the seed bank per cell and PFT, 2 the total per cell only, 0 nothing.
+- The log is taken each logged week just after the resource competition (`DistribResource`): the zones of influence (ZOI) of the week are complete, the uptake is known and no plant has been removed yet. The seed bank is the one of that moment (before the dispersal of the week).
+
+| File | Content |
+|---|---|
+| `Plants_<RunID>.txt` | One line per plant (alive and dead): `Time ID genet PFT x y dead age generation mshoot mroot mrepro Auptake Buptake stress nAbove nBelow`. `nAbove`/`nBelow` = number of cells covered above / below ground (0 below for dead plants). |
+| `ZOI_<RunID>.txt` | Written once: the cell offsets `dx dy` in the order used by `CGrid::CoverCells()` (cells sorted by distance). |
+| `Seeds_<RunID>.txt` | `Time x y PFT n` for the cells with seeds (`PFT` = `all` when `LogSeeds` = 2). |
+
+A plant covers the first `nAbove` (above ground) or `nBelow` (below ground) cells of `ZOI_` around its stem cell, on a torus, exactly as in the model. `Model-files/tools/ibc_rasters.R` (R, `data.table`, optional `terra`) and `Model-files/tools/ibc_rasters.py` (Python, `numpy`) rebuild the layers of any logged week: stems, PFT of the stem, number of plants covering each cell above and below ground (all PFTs or chosen PFTs), and seeds. They export to `terra` (NetCDF/GeoTIFF) or `.npz`. Both were checked against the model's own cell lists: all cells match, in every logged week.
+
+```r
+source("Model-files/tools/ibc_rasters.R")
+lg <- read_cell_log("path/to/run_dir")
+w  <- rasterise_week(lg, Time = 301, pft = "Poa_pratensis_aggr")   # w$above, w$below, w$seeds, ...
+r  <- as_spatraster(lg, times = unique(lg$plants$Time), layer = "above")
+terra::writeCDF(r, "above.nc")
+```
+
+`Model-files/tools/ibc_grid_animation.R` draws, from the same log, an animation (GIF and MP4) and a figure of snapshots of six layers: above-ground ZOI, below-ground ZOI, canopy species (PFT with the largest shoot; the three most frequent PFTs and "other"), local richness (PFTs covering the cell), seed bank, and seeds of one PFT. Example (173 x 173, 10 years, 88 PFTs, log every 2 weeks; run 97 s, drawing about 1 min; outputs in `Model-files/tools/examples/grid_log/`):
+
+```bash
+cd run_dir    # holds Fieldedge.txt and HerbFact.txt
+/path/to/Model-files/IBCgrassGUI 3 173 10 5 Fieldedge.txt 10 90 100 0 0 0 0 1 10 0 0 1 1 777 0 2 1
+cd -
+Rscript Model-files/tools/ibc_grid_animation.R run_dir out_dir [PFT for the seed map] [frames per second] [herbicide years]
+```
+
+With the herbicide years (for example `6-15`, that is Tinit+1 to Tinit+HerbDuration), each frame says "before herbicide", "herbicide year k of n" or "recovery year k", and the snapshot dates are taken around these years. `Model-files/tools/ibc_grid_compare.R` draws a control and a treatment run of the same seed side by side: above-ground ZOI, canopy species, local richness and seeds of one PFT, with one colour scale for both runs, and below them the number of living plants of that PFT in both runs (from `Pt_`). By default, the PFT is the one that loses the largest share of its plants in the treatment during the herbicide years. Example (BOR_I1 community of MC 1 in §4.4, 20 PFTs, survival stressor at level z09, 173 x 173, 20 years, herbicide years 6-15, log every 2 weeks; each run about 100 s, each drawing about 2 min and up to 4 GB of memory; set-up script and outputs in `Model-files/tools/examples/grid_log/herbicide/`):
+
+```bash
+Rscript Model-files/tools/examples/grid_log/herbicide/run_setup.R run_root   # writes run_root/control and run_root/treatment
+# in each run directory: /path/to/Model-files/IBCgrassGUI $(cat args.txt)
+Rscript Model-files/tools/ibc_grid_animation.R run_root/treatment out_dir Gnaphalium_uliginosum 8 6-15
+Rscript Model-files/tools/ibc_grid_compare.R run_root/control run_root/treatment out_dir 6-15 [PFT] [frames per second]
+```
+
+The two runs are identical up to the end of year 5 (`Pt_`, `Plants_` and `Seeds_`; in `Grd_` only the five columns that repeat an end-of-run value differ, see R§5.2). The GIF keeps at most 150 frames; the MP4 keeps every logged week.
+
+Sizes measured at 100 x 100, 10 years, 88 species, `LogEvery` = 1: `Plants_` 33 MB, `Seeds_` 43 MB (`LogSeeds` = 2) or 485 MB (`LogSeeds` = 1). They grow with the number of cells and of logged weeks: at 173 x 173 over 50 years, count about 0.5 GB for `Plants_` and 0.6 GB (totals) to 7 GB (per PFT) for `Seeds_`. Use `LogEvery` > 1 (e.g. 30 = once a year) or `LogSeeds` = 2 for long runs.
 
 ### What was added
 
+- `Model-files/tools/ibc_rasters.R`, `ibc_rasters.py`: rebuild the grid as rasters from the plant log (see above).
+- `Model-files/tools/ibc_grid_animation.R`, `Model-files/tools/examples/grid_log/`: animation and snapshots of the grid layers (see above).
+- `Model-files/tools/ibc_grid_compare.R`, `ibc_draw.R`, `Model-files/tools/examples/grid_log/herbicide/`: control and treatment side by side, and the drawing functions shared by both scripts (see above).
+- `Model-files/PERFORMANCE_AND_GRID_OUTPUT.md`: profile of the model, speed-up options (threads, GPU, Rust) and design of the plant log.
 - `Input-EFSA/`: scripts of the report.
   - `00_*.R`, `01_create_BE2TH_FieldEdge.R`: species input built from the BE2TH trait data base (life span mapped to the trait `MaxAge`, species with a missing trait removed).
   - `02_simulation_setting.R`: settings and helpers shared by the run scripts (species sensitivity distribution in txt mode, seeds, call of the model).
@@ -30,9 +88,9 @@ listed below are small and are needed to run it in batch on Linux and to pair th
   - `04_output_analysis.R` to `18_yearly_mean_endpoints.R` (except `11`), `BE2TH_explore.R`: figures and tables of the report (§1, §4.2 to §4.4). The section and the figure are given at the top of each script.
   - `scaleway/`: Docker image and scripts used to run §4.3 and §4.4 on Scaleway Serverless Jobs.
   - `archive/`: earlier scripts, kept for the record. They are not used for the figures of the report.
-- `output-SINGLE/analyze_outputs_100.R`, `analyze_outputs_300.R`: figures of §4.1.
-- `EFSA_REPORT/figures/`: the figures and tables of the report, one folder per section.
-- `outputs/`: the simulation outputs read by the figure scripts (stored with Git LFS, see below).
+  - `03_single_species_stressors.R`, `03_single_species_variability.R`: figures of §4.1.
+  - `19_species_cooccurrence.R`, `habitat_communities.R`, `21_task2_belowres_compare.R`: appendix on below-ground resources (habitat-constrained communities, comparison of the resource levels).
+- `Output-EFSA/`: the simulation outputs and the figures of the report, one folder per section, each with its runs and a `0_figures/` subfolder (the `0_` puts it first in the folder) (stored with Git LFS, see below).
 - `Dockerfile`, `Dockerfile.vnc`, `start.sh`, `run_control.R`, `run_herbicide.R`: run the model without the GUI, or the GUI in a browser (see the end of this file).
 
 ### What was not changed
@@ -40,22 +98,29 @@ listed below are small and are needed to run it in batch on Linux and to pair th
 - The ecological processes of IBC-grass (growth, competition, seed production, dispersal, germination, mortality, grazing, trampling, cutting) and the herbicide effect model (dose-response and txt modes).
 - The default parameters (`Model-files/RunParams.txt`, `Input-files/`) and the PFT definitions of the GUI.
 - The graphical user interface (`R-files/`). Only the order of the loaded packages was changed, for Linux.
-- When the two new optional arguments are not given, the model runs as the upstream version.
+- When the optional arguments 19 to 22 are not given, the model runs as the upstream version, faster. The speed change gives the same outputs.
 
 The bundled Windows R distribution (`R/`) and the R libraries (`Rlibraries/`) of the upstream
 repository were removed. R and the packages are installed by the Dockerfiles instead.
 
-### Simulation outputs (Git LFS)
+### Simulation outputs and figures (`Output-EFSA/`, Git LFS)
 
-The outputs are stored with [Git LFS](https://git-lfs.com) (about 2.3 GB). Install Git LFS
+The outputs are stored with [Git LFS](https://git-lfs.com) (about 6 GB). Install Git LFS
 before cloning, or run `git lfs pull` after the clone.
 
 | Folder | Content | Read by |
 |---|---|---|
-| `outputs/4.1_single_species/` | §4.1, single species (stressors and variability) | `output-SINGLE/analyze_outputs_*.R` |
-| `outputs/control-2026-10-28/` | §4.2 and §4.3.1, control runs (9 biomes, 4 initial sizes, 5 replicates) | `10`, `12`, `13`, `15` |
-| `outputs/grid-2026-10-30/` | §4.3.2, grid sizes 10 x 10 to 350 x 350 (Boreal pool) | `14`, `15` |
-| `outputs/main-2026-10-27/` | §4.4, stressor effects (9 biomes, 10 communities per biome, SSD levels z01 to z09) | `04` to `10`, `16` to `18` |
+| `Output-EFSA/report/1_runtime/0_figures/` | §1, run time against grid size | `15` |
+| `Output-EFSA/report/be2th_species/0_figures/` | species of the BE2TH pools (co-occurrence between biomes, traits, species and PFTs) | `BE2TH_explore.R` |
+| `Output-EFSA/report/4.1_single_species/` | §4.1, single species (stressors and variability) | `Input-EFSA/03_single_species_*.R` |
+| `Output-EFSA/report/4.2_control/` | §4.2 and §4.3.1, control runs (9 biomes, 4 initial sizes, 5 replicates); the figures of §4.3.1 are in `4.3_control_design/0_figures/` | `10`, `12`, `13`, `15` |
+| `Output-EFSA/report/4.3_control_design/` | §4.3.2, grid sizes 10 x 10 to 350 x 350 (Boreal pool); figures of §4.3.1 and §4.3.2 | `14`, `15` |
+| `Output-EFSA/report/4.4_stressor_effects/` | §4.4, stressor effects (9 biomes, 10 communities per biome, SSD levels z01 to z09), below-ground resources 90. `0_figures/`: figures of the report (`16`), `ssd/` (`05`), `weekly/` (`17`), `yearly_mean/` (`18`), `supplementary/` (`04`, `06` to `09`) | `04` to `10`, `16` to `18` |
+| `Output-EFSA/appendix-belowres/random_b090` | link to `report/4.4_stressor_effects` (the same runs, not a copy) | `21` |
+| `Output-EFSA/appendix-belowres/random_b060`, `random_b040` | §4.4 design with below-ground resources 60 and 40: same communities, seeds and runs, only the resource changes | `21` |
+| `Output-EFSA/appendix-belowres/habitat_b090`, `habitat_b060`, `habitat_b040` | §4.4 design with habitat-constrained communities (field-margin types), below-ground resources 90, 60 and 40 | `21` (`COMMUNITY=habitat`) |
+| `Output-EFSA/appendix-belowres/0_figures/` | tables and figures of the appendix: `cooccurrence/` (`19`), `random/` and `habitat/` (`21`) | |
+| `Output-EFSA/setac2027/` | abstract and figures for SETAC Europe 2027 | `11` |
 
 Each run directory holds the `Grd.csv.gz` and `Pt.csv.gz` outputs of the model, `runs.csv` and a
 `provenance*.json` file (date, commit, seed and settings of the run). The figures are drawn
@@ -66,7 +131,7 @@ Rscript Input-EFSA/16_report_4.4_figures.R
 ```
 
 To run the simulations again, build the model (`make -C Model-files`) and run the
-`Input-EFSA/run_*.R` script of the section. The full §4.4 design was run on Scaleway
+`Input-EFSA/run_*.R` script of the section (new runs go to `Output-EFSA/new_runs/`, published runs are not overwritten). The full §4.4 design was run on Scaleway
 (`Input-EFSA/scaleway/README.md`).
 
 ---
