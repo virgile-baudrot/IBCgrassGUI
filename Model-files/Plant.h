@@ -76,6 +76,10 @@ public:
 	double SpacerlengthToGrow;
 	//! clonal generation
 	int Generation;
+	//! unique number of the individual (EFSA fork, for the plant log)
+	long ID;
+	//! last individual number given
+	static long staticID;
 //functions
 	//! constructor for plant objects
 	CPlant(double x, double y,shared_ptr<SPftTraits> Traits);

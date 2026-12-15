@@ -65,6 +65,8 @@ CTDPlant::CTDPlant(CPlant* plant)
 	//set clonal variables
 	this->setGenet(this->genet);
 	this->Generation-=1;
+	// keep the individual number of the upgraded plant (EFSA fork)
+	this->ID=plant->ID;
 
 	//TD parameters...
 	//create an effect profile for the plant

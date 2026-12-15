@@ -113,6 +113,9 @@ void CGridEnvir::OneWeek(){
 	CoverCells();           //plant loop
 	setCover();             //set ACover und BCover lists, as well as type cover
 	DistribResource();      //cell loop, resource uptake and competition
+	// optional plant and seed log (EFSA fork): ZOI lists complete, no plant removed yet
+	if (SRunPara::RunPara.LogEvery>0 && (GetT()-1)%SRunPara::RunPara.LogEvery==0)
+		WriteCellLog();
 	PlantLoop();            //Growth, Dispersal, Mortality
 	if (year>1) Disturb();  //grazing and disturbance
 	RemovePlants();         //remove trampled plants
@@ -209,10 +212,11 @@ void CGridEnvir::GetOutput()
    for (int i=0; i<sumcells; ++i){
 	   CCell* cell = CellList[i];
        for (seed_iter iter=cell->SeedBankList.begin();iter<cell->SeedBankList.end(); ++iter){
-    	   string pft=(*iter)->pft();
-    	   if (!PftWeek->PFT[pft])
-    		   PftWeek->PFT[pft] = new SPftOut::SPftSingle();
-            	++PftWeek->PFT[pft]->Nseeds;
+    	   // reference to the name, no copy (EFSA fork, same result)
+    	   const string& pft=(*iter)->Traits->name;
+    	   SPftOut::SPftSingle*& slot=PftWeek->PFT[pft];
+    	   if (!slot) slot = new SPftOut::SPftSingle();
+            	++slot->Nseeds;
        	   }// end if new PFT
    }// end summarise seeds on grid
 
@@ -345,9 +349,33 @@ void CGridEnvir::setCover(){
 	} // end loop over all cells
 	// get cover of all PFTs on grid
     typedef map<string, long> mapType;
-    // loop over all cells
-    for(mapType::const_iterator it = this->PftInitList.begin();it != this->PftInitList.end(); ++it){
-    	this->PftCover[it->first]=getTypeCover(it->first);
-    } // end loop over all PFTs
+    // EFSA fork: one pass over the cells for all PFTs instead of one pass per PFT.
+    // Same values as getTypeCover(type) / CCell::getCover(type), added in the
+    // same cell order, so the result is bit-identical.
+    map<string,double> acc;
+    for(mapType::const_iterator it = this->PftInitList.begin();it != this->PftInitList.end(); ++it)
+    	acc[it->first]=0;
+    map<string,unsigned int> ntype; // number of plants of each PFT covering the cell
+    for(int i=0;i<sum;i++){
+    	CCell* cell=CellList[i];
+    	// the stem cell of a plant counts 1 for its PFT
+    	const string* own = cell->occupied ? &cell->PlantInCell->Traits->name : NULL;
+    	if (own) acc[*own]+=1;
+    	if (cell->AbovePlantList.empty()) continue;
+    	ntype.clear();
+    	unsigned int nonodead=cell->AbovePlantList.size(); // nb of not dead plants
+    	for(unsigned int k=0;k<cell->AbovePlantList.size();k++){
+    		CPlant* plant=cell->AbovePlantList[k];
+    		if (plant->dead) --nonodead;
+    		ntype[plant->Traits->name]++;
+    	}
+    	if (nonodead==0) continue;
+    	for(map<string,unsigned int>::const_iterator c=ntype.begin();c!=ntype.end();++c){
+    		if (own && c->first==*own) continue;
+    		acc[c->first]+=c->second/(double)nonodead;
+    	}
+    } // end loop over all cells
+    for(mapType::const_iterator it = this->PftInitList.begin();it != this->PftInitList.end(); ++it)
+    	this->PftCover[it->first]=acc[it->first]/sum;
 }
 //eof

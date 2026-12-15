@@ -161,6 +161,11 @@ time_t GetSec(){
   -#  EffectModel (0); // defines on which input herbicide effects are based (0 - txt file 2 - dose response)
   -#  scenario (1); // number of scenario
   -#  MCrun (1); // number of monte carlo runs
+  optional (EFSA fork)
+  -#  seed (777); // seed of the random number generator (paired runs)
+  -#  Reseed (0); // seed set again at the start of year Tinit+1 (0: none; null runs)
+  -#  LogEvery (0); // plant log every LogEvery weeks (0: none), files Plants_ and ZOI_
+  -#  LogSeeds (0); // seed bank log, file Seeds_ (0: none, 1: per cell and PFT, 2: total per cell)
 
 Output file names are given for each run individually.
 */
@@ -214,6 +219,8 @@ int main(int argc, char* argv[])
 		SRunPara::RunPara.scenario=atof(argv[17]); // number of scenario
 		SRunPara::RunPara.MCrun=atoi(argv[18]); // number of monte carlo runs
 		if (argc>=21) SRunPara::RunPara.Reseed=atol(argv[20]); // optional 20th argument: RNG seed from year Tinit+1 on (null runs)
+		if (argc>=22) SRunPara::RunPara.LogEvery=atoi(argv[21]); // optional 21st argument: plant log every n weeks (0: none)
+		if (argc>=23) SRunPara::RunPara.LogSeeds=atoi(argv[22]); // optional 22nd argument: seed bank log (0: none, 1: per PFT, 2: total per cell)
 }
 
 	SRunPara::RunPara.GridSize=SRunPara::RunPara.CellNum; // normally 173 for pot experiments smaller

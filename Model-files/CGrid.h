@@ -82,6 +82,10 @@ public:
 	vector<CCell*> CellList;
 	//! constructor
 	CGrid();
+	//! optional plant and seed log for rasters (EFSA fork, arguments 21 and 22)
+	void WriteCellLog();
+	//! true once the log files have been created in this run
+	bool cellLogStarted;
 	//! destructor
 	virtual ~CGrid();
 	//! reset grid

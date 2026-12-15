@@ -6,13 +6,15 @@
 #include "CGrid.h"
 #include "CEnvir.h"
 #include <iostream>
+#include <fstream>
+#include <cmath>
 #include <map>
 #include <algorithm>
 //---------------------------------------------------------------------------
 /**
  * Constructor
  */
-CGrid::CGrid():cutted_BM(0)
+CGrid::CGrid():cutted_BM(0),cellLogStarted(false)
 {
 	CellsInit();
 	LDDSeeds = new map<string,long>;
@@ -1163,6 +1165,81 @@ CPlant* CGrid::newSpacer(const int x, const int y,
 	  double CmToCell=1.0/SRunPara::RunPara.CellScale();
 	 return new CPlant(x/CmToCell,y/CmToCell,plant);
 }
+//---------------------------------------------------------------------------
+/**
+  Optional plant and seed log (EFSA fork), to draw the grid as rasters after
+  the run. Called by CGridEnvir::OneWeek() every LogEvery weeks (21st argument),
+  just after DistribResource(): the ZOI lists of the week are complete, the
+  resource uptake is known and no plant has been removed yet.
 
+  - Plants_<RunID>.txt: one line per plant of PlantList (alive and dead).
+    The plant covers above ground the first nAbove cells of ZOI_<RunID>.txt
+    around its stem cell (x, y), and below ground the first nBelow cells
+    (periodic boundaries), exactly as in CoverCells(). nBelow is 0 for dead
+    plants, which shade but do not take up below-ground resources.
+  - Seeds_<RunID>.txt (22nd argument): seed bank, one line per cell and PFT
+    with at least one seed (LogSeeds = 1), or one line per cell with the
+    total number of seeds, PFT "all" (LogSeeds = 2).
+  - ZOI_<RunID>.txt: written once, the cell offsets (dx, dy) in the order
+    used by CoverCells() (cells sorted by distance to the stem).
+
+  The log draws no random number: the run is the same with or without it.
+*/
+void CGrid::WriteCellLog()
+{
+	const int N=SRunPara::RunPara.CellNum;
+	const double CellScale=SRunPara::RunPara.CellScale();
+	const double CellArea=CellScale*CellScale;
+	const string id=SRunPara::RunPara.getRunID();
+	const int T=CEnvir::GetT();
+	const ios_base::openmode mode= cellLogStarted ? ios::app : ios::trunc;
+	// ZOI offsets, once
+	if (!cellLogStarted){
+		ofstream z(("ZOI_"+id+".txt").c_str(), ios::out|ios::trunc);
+		if (!z.good()) {cerr<<"Error while opening the ZOI file"; exit(3);}
+		z<<"rank\tdx\tdy\n";
+		for (unsigned int a=0; a<ZOIBase.size(); ++a)
+			z<<a<<'\t'<<ZOIBase[a]/N-N/2<<'\t'<<ZOIBase[a]%N-N/2<<'\n';
+	}
+	// plants
+	ofstream p(("Plants_"+id+".txt").c_str(), ios::out|mode);
+	if (!p.good()) {cerr<<"Error while opening the plant log"; exit(3);}
+	if (!cellLogStarted)
+		p<<"Time\tID\tgenet\tPFT\tx\ty\tdead\tage\tgeneration"
+		 <<"\tmshoot\tmroot\tmrepro\tAuptake\tBuptake\tstress\tnAbove\tnBelow\n";
+	for (plant_iter iplant=PlantList.begin(); iplant<PlantList.end(); ++iplant){
+		CPlant* plant=*iplant;
+		// same expressions as in CoverCells(): number of cells covered
+		int nA=(int)ceil(plant->Area_shoot()/CellArea);
+		int nB=plant->dead ? 0 : (int)ceil(plant->Area_root()/CellArea);
+		p<<T<<'\t'<<plant->ID
+		 <<'\t'<<(plant->getGenet() ? plant->getGenet()->number : 0)
+		 <<'\t'<<plant->Traits->name
+		 <<'\t'<<plant->getCell()->x<<'\t'<<plant->getCell()->y
+		 <<'\t'<<plant->dead<<'\t'<<plant->Age<<'\t'<<plant->Generation
+		 <<'\t'<<plant->mshoot<<'\t'<<plant->mroot<<'\t'<<plant->mRepro
+		 <<'\t'<<plant->Auptake<<'\t'<<plant->Buptake<<'\t'<<plant->stress
+		 <<'\t'<<nA<<'\t'<<nB<<'\n';
+	}
+	// seed bank
+	if (SRunPara::RunPara.LogSeeds){
+		ofstream s(("Seeds_"+id+".txt").c_str(), ios::out|mode);
+		if (!s.good()) {cerr<<"Error while opening the seed log"; exit(3);}
+		if (!cellLogStarted) s<<"Time\tx\ty\tPFT\tn\n";
+		map<string,int> nseeds;
+		for (unsigned int i=0; i<CellList.size(); ++i){
+			CCell* cell=CellList[i];
+			if (cell->SeedBankList.empty()) continue;
+			nseeds.clear();
+			if (SRunPara::RunPara.LogSeeds==2) // total per cell only
+				nseeds["all"]=cell->SeedBankList.size();
+			else for (seed_iter iter=cell->SeedBankList.begin(); iter!=cell->SeedBankList.end(); ++iter)
+				nseeds[(*iter)->Traits->name]++;
+			for (map<string,int>::const_iterator it=nseeds.begin(); it!=nseeds.end(); ++it)
+				s<<T<<'\t'<<cell->x<<'\t'<<cell->y<<'\t'<<it->first<<'\t'<<it->second<<'\n';
+		}
+	}
+	cellLogStarted=true;
+}//end WriteCellLog
 //-eof--------------------------------------------------------------------------
 

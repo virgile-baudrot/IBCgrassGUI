@@ -9,6 +9,8 @@
 #include "Plant.h"
 #include "CTDPlant.h"
 #include "CEnvir.h"
+
+long CPlant::staticID=0;
 //---------------------------------------------------------------------------
 /**
  * constructor
@@ -24,6 +26,7 @@ CPlant::CPlant(double x, double y, shared_ptr<SPftTraits> Traits):
   Generation(1),SpacerlengthToGrow(0),genet(NULL)
 {
 	growingSpacerList.clear();
+	ID=++staticID;
 } // end constructor
 //-----------------------------------------------------------------------------
 /**
@@ -48,6 +51,7 @@ CPlant::CPlant(CSeed* seed):
 		ycoord=(cell->y*SRunPara::RunPara.CellScale());
 	}
 	growingSpacerList.clear();
+	ID=++staticID;
 } // end constructor
 //-----------------------------------------------------------------------------
 /**
@@ -72,6 +76,7 @@ CPlant::CPlant(double x, double y, CPlant* plant):
   Generation(plant->Generation+1),SpacerlengthToGrow(0),genet(plant->genet)
 {
 	growingSpacerList.clear();
+	ID=++staticID;
 }// end clonal growth constructor
 //---------------------------------------------------------------------------
 /**

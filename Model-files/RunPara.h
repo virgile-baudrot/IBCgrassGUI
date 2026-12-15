@@ -142,6 +142,10 @@ public:
 	int MCrun;
 	//! RNG seed set again at the start of year Tinit+1 (0: no re-seed; null runs)
 	long Reseed;
+	//! plant log every LogEvery weeks (0: no log; EFSA fork, 21st argument)
+	int LogEvery;
+	//! also log the seed bank (0: no, 1: per cell and PFT, 2: total per cell; EFSA fork, 22nd argument)
+	int LogSeeds;
 	//! constructor
 	SRunPara();
 	//! calculates the cell scale (normally 1cm)
